@@ -1,0 +1,10 @@
+import { chromium } from 'playwright'
+const b = await chromium.launch(); const p = await b.newPage()
+p.on('console', m => console.log('CONSOLE:', m.type(), m.text().slice(0,160)))
+p.on('pageerror', e => console.log('PAGEERROR:', String(e).slice(0,200)))
+await p.goto('http://127.0.0.1:8080/#/register'); await p.waitForTimeout(1500)
+console.log('URL:', p.url())
+console.log('TEXT:', (await p.locator('body').innerText()).slice(0,200).replace(/\n/g,' | '))
+console.log('INPUTS:', await p.locator('input').count())
+await p.screenshot({ path: '/tmp/probe.png', fullPage: true })
+await b.close()

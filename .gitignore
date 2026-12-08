@@ -1,0 +1,29 @@
+# 构建产物
+web/node_modules/
+web/dist/
+e2e/node_modules/
+server/target/
+
+# 运行时数据（用户上传的图片不入库）
+server/uploads/
+
+# 本地数据库与日志
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+
+# 环境与密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+__pycache__/
+*.pyc

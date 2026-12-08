@@ -1,0 +1,1 @@
+import{i as r,B as c,a as m,c as n,t as l,g as i}from"./index-B48B6k_e.js";const u={key:0,class:"toast"},g={__name:"Toast",props:{message:String},setup(o){const t=o,e=r(t.message);let a=null;return c(()=>t.message,s=>{e.value=s,clearTimeout(a),s&&(a=setTimeout(()=>e.value="",2600))}),(s,p)=>e.value?(m(),n("div",u,l(e.value),1)):i("",!0)}};export{g as _};

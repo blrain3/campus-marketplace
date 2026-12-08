@@ -1,0 +1,14 @@
+[1] 注册成功：sel144230 / buy144230
+    图片上传：1 张预览
+[2] 卖家发布商品成功（sellerId=11），截图 /root/projects/campus-marketplace/docs/e2e/01-卖家-我的商品.png
+    商品编号 = 13
+[3] 买家下单成功，截图 /root/projects/campus-marketplace/docs/e2e/02-买家-商品列表.png
+[4] 卖家确认订单，截图 /root/projects/campus-marketplace/docs/e2e/03-卖家-订单已确认.png
+[5] 卖家标记交易完成
+[6] 买家提交 5 星评价（被评价方信用分 +2），买家自身信用分 100，截图 /root/projects/campus-marketplace/docs/e2e/05-买家-评价完成.png
+[7] 并发确认同一商品：返回状态 200 / 409（期望 200 / 409）
+    商品状态 = reserved，唯一约束在并发下生效
+[8] 管理员查看报表与管理页，截图 /root/projects/campus-marketplace/docs/e2e/06-管理员-报表.png / /root/projects/campus-marketplace/docs/e2e/07-管理员-治理列表.png
+[9] 管理员冻结卖家账号（页面操作）
+[10] 冻结后登录提示：「账号已被冻结，禁止登录」，截图 /root/projects/campus-marketplace/docs/e2e/08-冻结后登录被拒.png
+=== 页面层端到端测试全部通过 ===

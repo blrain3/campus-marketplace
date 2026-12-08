@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  backend-api-and-e2e:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: rootpwd
+          MYSQL_DATABASE: campus_marketplace
+        ports: [ '3306:3306' ]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -prootpwd"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+          --ngram_token_size=2
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 准备数据库账号
+        run: |
+          mysql -h127.0.0.1 -uroot -prootpwd -e "
+            CREATE USER IF NOT EXISTS 'campus'@'%' IDENTIFIED BY 'campus123';
+            GRANT ALL PRIVILEGES ON campus_marketplace.* TO 'campus'@'%'; FLUSH PRIVILEGES;"
+
+      - name: 导入 schema 与种子数据
+        run: |
+          mysql -h127.0.0.1 -uroot -prootpwd --default-character-set=utf8mb4 < server/src/main/resources/schema.sql
+          mysql -h127.0.0.1 -uroot -prootpwd --default-character-set=utf8mb4 < server/src/main/resources/data.sql
+
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21', cache: maven }
+
+      - name: 接口层测试
+        working-directory: server
+        run: mvn -B test
+
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: npm, cache-dependency-path: web/package-lock.json }
+
+      - name: 前端构建
+        working-directory: web
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          rm -rf ../server/src/main/resources/static/*
+          cp -r dist/* ../server/src/main/resources/static/
+
+      - name: 后端打包
+        working-directory: server
+        run: mvn -B -DskipTests package
+
+      - name: 启动服务
+        run: |
+          (cd server && java -jar target/campus-marketplace-server-1.0.0.jar &)
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8080/ || true)
+            [ "$code" = "200" ] && exit 0
+            sleep 2
+          done
+          echo "服务未能启动"; exit 1
+
+      - name: 页面层端到端
+        working-directory: e2e
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          node flow.mjs
+
+      - name: 上传截图与日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-evidence
+          path: |
+            docs/e2e/
+            server/target/surefire-reports/

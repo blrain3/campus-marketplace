@@ -1,0 +1,70 @@
+== 1. 重启 MySQL 容器 ==
+   MySQL 就绪
+== 2. 建库与账号 ==
+mysql: [Warning] Using a password on the command line interface can be insecure.
+== 3. 导入 schema 与种子数据 ==
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+   表数量: 11
+== 4. 运行测试 ==
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.campus.marketplace.CampusMarketplaceApiTest
+13:40:13.046 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.campus.marketplace.CampusMarketplaceApiTest]: CampusMarketplaceApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+13:40:13.210 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.campus.marketplace.Application for test class com.campus.marketplace.CampusMarketplaceApiTest
+=== 接口层验收测试开始 ===
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-11-19T13:40:13.969Z  INFO 47675 --- [           main] c.c.m.CampusMarketplaceApiTest           : Starting CampusMarketplaceApiTest using Java 21.0.13 with PID 47675 (started by root in /root/projects/campus-marketplace/server)
+2026-11-19T13:40:13.973Z  INFO 47675 --- [           main] c.c.m.CampusMarketplaceApiTest           : No active profile set, falling back to 1 default profile: "default"
+2026-11-19T13:40:15.616Z  INFO 47675 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-19T13:40:15.895Z  INFO 47675 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@28be7fec
+2026-11-19T13:40:15.898Z  INFO 47675 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-19T13:40:17.308Z  INFO 47675 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-19T13:40:17.309Z  INFO 47675 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-19T13:40:17.311Z  INFO 47675 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-19T13:40:17.344Z  INFO 47675 --- [           main] c.c.m.CampusMarketplaceApiTest           : Started CampusMarketplaceApiTest in 3.768 seconds (process running for 5.357)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+T01 通过：注册/登录/资料读取正常，重复用户名被拒
+T02 通过：商品发布成功，列表可见，productId=11
+T03 通过：购买自己的商品被拒（400）
+T04 通过：第一笔确认成功（商品 reserved），第二笔 409 冲突
+T05 通过：订单 completed、商品 sold、同商品其余请求 cancelled
+T06 通过：双方互评成功，重复评价 409，非交易方 403，信用分 卖家102/买家101
+T07 通过：软删除后详情 404，原表 is_deleted=1
+T08 通过：举报成立→商品下架、卖家扣 5 分并写 report_penalty 流水
+T09 通过：冻结后登录 403，解冻后恢复
+T10 通过：越权访问 403，未登录 401
+  /api/stats/category → 2 行
+  /api/stats/low-credit-sellers → 1 行
+  /api/stats/sellers → 3 行
+  /api/stats/monthly → 1 行
+T11 通过
+  search 命中 0 条
+T12 通过
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.603 s -- in com.campus.marketplace.CampusMarketplaceApiTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.088 s
+[INFO] Finished at: 2026-11-19T13:40:21Z
+[INFO] ------------------------------------------------------------------------

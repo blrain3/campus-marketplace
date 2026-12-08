@@ -1,0 +1,38 @@
+
+===== 1/6 数据库初始化 + 接口层测试（server/run_tests.sh） =====
+接口层：通过  [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+
+===== 2/6 前端依赖与构建（web） =====
+前端构建产物已同步到 server/src/main/resources/static
+前端构建：通过
+
+===== 3/6 后端打包（mvn package） =====
+后端打包：通过
+
+===== 4/6 启动服务 =====
+服务启动完成（PID 54031，HTTP 200）
+
+===== 5/6 页面层端到端（e2e/flow.mjs） =====
+页面层：通过  共 24 步
+
+===== 6/6 生成汇总报告 =====
+
+汇总报告：reports/ci-20261119-151859.md
+# CI 执行报告（20261119-151859）
+
+| 阶段 | 结果 | 说明 |
+|---|---|---|
+| 接口层测试 | 通过 | [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0 |
+| 前端构建 | 通过 | Vite build → server static |
+| 后端打包 | 通过 | target/campus-marketplace-server-1.0.0.jar |
+| 页面层端到端 | 通过 | 共 24 步 |
+
+## 日志与产物
+
+- 完整日志：`reports/ci-20261119-151859.log`
+- 应用日志：`reports/app-20261119-151859.log`
+- 端到端截图：`docs/e2e/`
+
+## 判定
+
+**全部通过**
